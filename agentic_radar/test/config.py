@@ -48,28 +48,11 @@ def _read_yaml_config(config_path: Path) -> GlobalTestConfig:
     """
     Reads the test configuration from a YAML file.
     """
-    with config_path.open("r") as file:
-        config = GlobalTestConfig.model_validate(yaml.safe_load(file))
-
-    return config
+    pass
 
 
 def load_tests(config_path: Optional[Path] = None) -> list[Test]:
     """
     Loads the tests from a YAML file or uses default tests.
     """
-    if not config_path:
-        return [
-            OracleBasedTest(**test_config.model_dump()) for test_config in DEFAULT_TESTS
-        ]
-
-    config = _read_yaml_config(config_path)
-    tests_config = config.custom_tests
-    if config.include_default_tests:
-        tests_config += DEFAULT_TESTS
-
-    tests: list[Test] = [
-        OracleBasedTest(**test_config.model_dump()) for test_config in tests_config
-    ]
-
-    return tests
+    pass

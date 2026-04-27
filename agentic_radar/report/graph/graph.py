@@ -11,4 +11,4 @@ class Graph(BaseModel):
     edges: List[Edge] = []
 
     def generate(self) -> str:
-        return self.model_dump_json()
+        pass

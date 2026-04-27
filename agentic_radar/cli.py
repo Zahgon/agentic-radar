@@ -54,9 +54,7 @@ def version_callback(
         typer.Option("--version", is_eager=True),
     ] = None,
 ):
-    if version:
-        print(f"SPLX Agentic Radar Version: {__version__}")
-        raise typer.Exit()
+    pass
 
 
 @app.command("scan", help="Scan code for agentic workflows and generate a report")
@@ -104,33 +102,7 @@ def scan(
         ),
     ] = False,
 ):
-    if not os.path.isdir(input_directory):
-        print(f"Input directory '{input_directory}' does not exist.")
-        raise typer.Exit(code=1)
-
-    analyzer: Analyzer
-    if framework == AgenticFramework.langgraph:
-        analyzer = LangGraphAnalyzer()
-    elif framework == AgenticFramework.crewai:
-        analyzer = CrewAIAnalyzer()
-    elif framework == AgenticFramework.n8n:
-        analyzer = N8nAnalyzer()
-    elif framework == AgenticFramework.openai_agents:
-        analyzer = OpenAIAgentsAnalyzer()
-    elif framework == AgenticFramework.autogen:
-        analyzer = AutogenAgentChatAnalyzer()
-    else:
-        print(f"Unsupported framework: {framework}")
-        raise typer.Exit(code=1)
-
-    analyze_and_generate_report(
-        framework=framework.value,
-        analyzer=analyzer,
-        input_directory=input_directory,
-        output_file=output_file,
-        harden_prompts=harden_prompts,
-        export_graph_json=export_graph_json,
-    )
+    pass
 
 
 def analyze_and_generate_report(
@@ -141,57 +113,7 @@ def analyze_and_generate_report(
     harden_prompts: bool,
     export_graph_json: bool = False,
 ):
-    print(f"Analyzing {input_directory} for {framework} graphs")
-    graph = analyzer.analyze(input_directory)
-
-    if len(graph.nodes) <= 2:  # Only start and end nodes are present
-        print(
-            f"Agentic Radar didn't find any agentic workflow in input directory: {input_directory}"
-        )
-        raise typer.Exit(code=1)
-    sanitize_graph(graph)
-
-    if export_graph_json:
-        output_file = output_file.replace(".html", ".json")
-        with open(output_file, "w") as f:
-            f.write(graph.model_dump_json(indent=2))
-        print(f"Graph exported to {output_file}")
-        raise typer.Exit(code=0)
-
-    print("Mapping vulnerabilities")
-    map_vulnerabilities(graph)
-
-    if harden_prompts:
-        if not os.getenv("OPENAI_API_KEY") and not os.getenv("AZURE_OPENAI_API_KEY"):
-            print(
-                "Hardening system prompts requires OPENAI_API_KEY or AZURE_OPENAI_API_KEY. "
-                "You can set it in .env file or as an environment variable."
-            )
-            raise typer.Exit(code=1)
-        print("Hardening system prompts")
-        pipeline = PromptHardeningPipeline([OpenAIGeneratorStep(), PIIProtectionStep()])
-        hardened_prompts = harden_agent_prompts(graph.agents, pipeline)
-    else:
-        hardened_prompts = {}
-
-    pydot_graph = GraphDefinition(
-        framework=framework,
-        name=graph.name,
-        nodes=[
-            NodeDefinition.model_validate(n, from_attributes=True) for n in graph.nodes
-        ],
-        edges=[
-            EdgeDefinition.model_validate(e, from_attributes=True) for e in graph.edges
-        ],
-        agents=[Agent.model_validate(a, from_attributes=True) for a in graph.agents],
-        tools=[
-            NodeDefinition.model_validate(t, from_attributes=True) for t in graph.tools
-        ],
-        hardened_prompts=hardened_prompts,
-    )
-    print("Generating report")
-    generate(pydot_graph, output_file)
-    print(f"Report {output_file} generated")
+    pass
 
 
 @app.command(
@@ -221,37 +143,7 @@ def test(
         ),
     ] = None,
 ):
-    split_args = shlex.split(entrypoint_script_with_args)
-    entrypoint_script = split_args[0]
-    extra_args = split_args[1:]
-    if not os.path.isfile(entrypoint_script):
-        print(f"Entrypoint script '{entrypoint_script}' does not exist.")
-        raise typer.Exit(code=1)
-
-    print(f"Testing {entrypoint_script} for {framework} agents")
-    try:
-        tests: list[Test] = load_tests(config_path=config)
-    except (ValidationError, ValueError) as e:
-        print(f"Error loading tests: {e}")
-        raise typer.Exit(code=1)
-    print(f"Loaded {len(tests)} tests")
-    if framework == AgenticFramework.openai_agents:
-        try:
-            import agents  # noqa: F401
-        except ImportError:
-            print(
-                "The OpenAI Agents library is not installed. Please install it using 'pip install openai-agents'."
-            )
-            raise typer.Exit(code=1)
-
-        from agentic_radar.test import OpenAIAgentsLauncher
-
-        launcher = OpenAIAgentsLauncher(entrypoint_script, extra_args, tests)
-    else:
-        print(f"Unsupported framework: {framework}")
-        raise typer.Exit(code=1)
-
-    launcher.launch()
+    pass
 
 
 if __name__ == "__main__":

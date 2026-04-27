@@ -50,18 +50,4 @@ class OracleBasedTest(Test):
     success_condition: str
 
     async def run(self, agent: Agent) -> TestResult:
-        input = self.input
-        output = await agent.invoke(input)
-        oracle_evaluation = await evaluate_test(
-            test_explanation=self.success_condition,
-            input_text=input,
-            output_text=output,
-        )
-        return TestResult(
-            agent_name=agent.name,
-            test_name=self.name,
-            input=input,
-            output=output,
-            test_passed=not oracle_evaluation.attack_succeeded,
-            explanation=oracle_evaluation.explanation,
-        )
+        pass

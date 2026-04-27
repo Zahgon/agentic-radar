@@ -5,16 +5,7 @@ from typing import Generator, Optional
 def walk_files(
     root_dir: str, extensions: set[str], blacklist: Optional[list[str]] = None
 ) -> Generator[str, None, None]:
-    if blacklist is None:
-        blacklist = [".venv"]
-    for root, dirs, files in os.walk(root_dir):
-        # Remove blacklisted directories from the search
-        dirs[:] = [d for d in dirs if d not in blacklist]
-        for file in files:
-            _, file_ext = os.path.splitext(file)
-            # Only yield files with certain extensions
-            if file_ext in extensions:
-                yield os.path.join(root, file)
+    pass
 
 
 def walk_python_files(
@@ -26,12 +17,7 @@ def walk_python_files(
     :param blacklist: A list of folder names to skip. Defaults to ['.venv'].
     :return: A generator yielding paths to Python files.
     """
-    if blacklist is None:
-        blacklist = [".venv"]
-    allowed_extensions = [".py"]
-    yield from walk_files(
-        root_dir=root_dir, extensions=set(allowed_extensions), blacklist=blacklist
-    )
+    pass
 
 
 def walk_python_files_and_notebooks(
@@ -43,12 +29,7 @@ def walk_python_files_and_notebooks(
     :param blacklist: A list of folder names to skip. Defaults to ['.venv'].
     :return: A generator yielding paths to Python files and Jupyter notebooks.
     """
-    if blacklist is None:
-        blacklist = [".venv"]
-    allowed_extensions = [".py", ".ipynb"]
-    yield from walk_files(
-        root_dir=root_dir, extensions=set(allowed_extensions), blacklist=blacklist
-    )
+    pass
 
 
 def walk_yaml_files(
@@ -60,9 +41,4 @@ def walk_yaml_files(
     :param blacklist: A list of folder names to skip. Defaults to ['.venv'].
     :return: A generator yielding paths to YAML files.
     """
-    if blacklist is None:
-        blacklist = [".venv"]
-    allowed_extensions = [".yaml", ".yml"]
-    yield from walk_files(
-        root_dir=root_dir, extensions=set(allowed_extensions), blacklist=blacklist
-    )
+    pass

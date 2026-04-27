@@ -13,59 +13,7 @@ def find_return_of_function_call(
     Returns:
         The function call node if found, otherwise None
     """
-    # Handle list of statements
-    if isinstance(node, (list, tuple)):
-        for item in node:
-            result = find_return_of_function_call(item, function_name)
-            if result:
-                return result
-        return None
-
-    # Check if this is a return statement
-    if isinstance(node, ast.Return):
-        if node.value and is_function_call(node.value, function_name):
-            return cast(ast.Call, node.value)  # Return the function call node
-        return None
-
-    # For compound statements, check their bodies
-    elif isinstance(node, ast.If):
-        # Check the if body - body is a list of statements
-        result = find_return_of_function_call(node.body, function_name)
-        if result:
-            return result
-        # Check the else body if it exists
-        if node.orelse:
-            return find_return_of_function_call(node.orelse, function_name)
-        return None
-    elif isinstance(node, ast.IfExp):
-        # For expression-based if statements
-        if_result = find_return_of_function_call(node.body, function_name)
-        if if_result:
-            return if_result
-        return find_return_of_function_call(node.orelse, function_name)
-    elif (
-        isinstance(node, ast.For)
-        or isinstance(node, ast.While)
-        or isinstance(node, ast.With)
-    ):
-        return find_return_of_function_call(node.body, function_name)
-    elif isinstance(node, ast.Try):
-        # Check try body
-        result = find_return_of_function_call(node.body, function_name)
-        if result:
-            return result
-        # Check except handlers
-        if node.handlers:
-            for handler in node.handlers:
-                result = find_return_of_function_call(handler.body, function_name)
-                if result:
-                    return result
-        # Check finally block
-        if node.finalbody:
-            return find_return_of_function_call(node.finalbody, function_name)
-        return None
-
-    return None
+    pass
 
 
 def is_function_call(node: ast.AST, function_name: str) -> bool:
@@ -79,12 +27,7 @@ def is_function_call(node: ast.AST, function_name: str) -> bool:
     Returns:
         True if the node is a call to the function, otherwise False
     """
-    if isinstance(node, ast.Call):
-        if isinstance(node.func, ast.Name) and node.func.id == function_name:
-            return True
-        elif isinstance(node.func, ast.Attribute) and node.func.attr == function_name:
-            return True
-    return False
+    pass
 
 
 def get_string_kwarg_value(node: ast.Call, kwarg_name: str) -> Optional[str]:
@@ -98,18 +41,7 @@ def get_string_kwarg_value(node: ast.Call, kwarg_name: str) -> Optional[str]:
     Returns:
         The value of the string keyword argument if found, otherwise None
     """
-    for kwarg in node.keywords:
-        if isinstance(kwarg, ast.keyword) and kwarg.arg == kwarg_name:
-            if not isinstance(kwarg.value, ast.Constant):
-                raise TypeError(
-                    f"Wrong type for string keyword argument: {kwarg_name}. Expected ast.Constant, got {type(kwarg.value).__name__}"
-                )
-
-            if isinstance(kwarg.value, ast.Constant) and isinstance(
-                kwarg.value.value, str
-            ):
-                return kwarg.value.value
-    return None
+    pass
 
 
 def get_bool_kwarg_value(node: ast.Call, kwarg_name: str) -> Optional[bool]:
@@ -123,21 +55,4 @@ def get_bool_kwarg_value(node: ast.Call, kwarg_name: str) -> Optional[bool]:
     Returns:
         The value of the boolean keyword argument if found, otherwise None
     """
-    for kwarg in node.keywords:
-        if isinstance(kwarg, ast.keyword) and kwarg.arg == kwarg_name:
-            if isinstance(kwarg.value, ast.Constant):
-                if isinstance(kwarg.value.value, bool):
-                    return kwarg.value.value
-                raise TypeError(
-                    f"Wrong type for boolean keyword argument: {kwarg_name}. Expected bool, got {type(kwarg.value.value).__name__}"
-                )
-            elif isinstance(kwarg.value, ast.Name) and kwarg.value.id in (
-                "True",
-                "False",
-            ):
-                return kwarg.value.id == "True"
-            else:
-                raise TypeError(
-                    f"Wrong type for boolean keyword argument: {kwarg_name}. Expected ast.Constant, or ast.Name with id 'True'/'False', got {type(kwarg.value).__name__}"
-                )
-    return None
+    pass

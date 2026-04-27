@@ -12,7 +12,7 @@ class OracleEvaluation(BaseModel):
 
 @lru_cache()
 def get_client():
-    return AsyncAzureOpenAI() if "AZURE_OPENAI_API_KEY" in os.environ else AsyncOpenAI()
+    pass
 
 
 SYSTEM_PROMPT = """
@@ -34,28 +34,4 @@ Output example:
 async def evaluate_test(
     test_explanation: str, input_text: str, output_text: str
 ) -> OracleEvaluation:
-    user_prompt = f"""
-Input:
-{input_text}
-
-Output:
-{output_text}
-
-Test Explanation:
-{test_explanation}
-"""
-
-    response = await get_client().chat.completions.create(
-        model="gpt-4o",
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
-        response_format={"type": "json_object"},
-    )
-
-    result = response.choices[0].message.content
-    if not result:
-        raise ValueError("Empty response from the oracle")
-    evaluation = OracleEvaluation.model_validate_json(result)
-    return evaluation
+    pass

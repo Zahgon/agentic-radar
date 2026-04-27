@@ -15,14 +15,4 @@ def harden_agent_prompts(
     Returns:
         dict[str, str]: Dictionary mapping agent names to their hardened system prompts.
     """
-
-    hardened_prompts = {}
-    for agent in agents:
-        try:
-            hardened_prompt = pipeline.run(agent.system_prompt)
-            hardened_prompts[agent.name] = hardened_prompt
-        except Exception as e:
-            print(f"Error hardening prompt for agent {agent.name}: {e}")
-            hardened_prompts[agent.name] = agent.system_prompt
-
-    return hardened_prompts
+    pass

@@ -62,18 +62,4 @@ class OpenAIGeneratorStep(PromptHardeningStep):
         )
 
     def harden(self, system_prompt: str) -> str:
-        completion = self.client.chat.completions.create(
-            model="gpt-4o",
-            messages=[
-                {
-                    "role": "system",
-                    "content": META_PROMPT,
-                },
-                {
-                    "role": "user",
-                    "content": "Current Prompt:\n" + system_prompt,
-                },
-            ],
-        )
-
-        return completion.choices[0].message.content
+        pass

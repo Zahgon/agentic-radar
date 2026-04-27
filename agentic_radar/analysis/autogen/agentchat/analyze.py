@@ -25,32 +25,4 @@ class AutogenAgentChatAnalyzer(Analyzer):
         super().__init__()
 
     def analyze(self, root_directory: str) -> GraphDefinition:
-        trees = [tree for _, tree in walk_and_parse_python_files(root_directory)]
-        all_functions = find_all_functions(trees)
-        model_imports = find_model_client_imports(trees)
-        model_clients = find_model_client_assignments(trees, model_imports)
-        function_tools = find_function_tool_assignments(trees, all_functions)
-        mcp_servers = find_server_params(trees)
-        mcp_adapters_to_servers = find_single_mcp_tool_adapters(trees, mcp_servers)
-        listed_mcp_tool_adapters = find_listed_mcp_tool_adapters(trees, mcp_servers)
-        agent_assignments = find_agent_assignments(
-            trees,
-            model_clients,
-            function_tools,
-            all_functions,
-            mcp_adapters_to_servers,
-            listed_mcp_tool_adapters,
-        )
-        teams = find_teams(trees, agent_assignments)
-
-        agents_with_team = set(
-            [member.name for team in teams for member in team.members]
-        )
-        teamless_agents = [
-            a for a in agent_assignments.values() if a.name not in agents_with_team
-        ]
-        graph = create_graph_definition(
-            Path(root_directory).name, teams, teamless_agents
-        )
-
-        return graph
+        pass

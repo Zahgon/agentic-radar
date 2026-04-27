@@ -21,8 +21,7 @@ class OpenAIAgentsAgent(Agent):
 
     @property
     def name(self) -> str:
-        return self._agent.name
+        pass
 
     async def invoke(self, input: str) -> str:
-        result = await Runner.run(self._agent, input)
-        return str(result.final_output)
+        pass

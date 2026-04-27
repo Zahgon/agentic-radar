@@ -15,27 +15,7 @@ def collect_dicts_and_mcp_params(root_dir: str) -> dict[str, dict[str, str]]:
     Returns:
         dict[str, dict[str, str]]: Dictionary mapping variable name to corresponding MCP parameters (dict[str, str])
     """
-    mcp_params: dict[str, dict[str, str]] = {}
-
-    for file in walk_python_files(root_dir):
-        with open(file, "r") as f:
-            try:
-                tree = ast.parse(f.read())
-            except SyntaxError:
-                print(f"Skipping file {file} due to syntax error.")
-                continue
-
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Assign):
-                for target in node.targets:
-                    if isinstance(target, ast.Name) and isinstance(
-                        node.value, (ast.Dict, ast.Call)
-                    ):
-                        params = parse_mcp_params(node.value)
-                        if params:
-                            mcp_params[target.id] = params
-
-    return mcp_params
+    pass
 
 
 def parse_mcp_params(node: Union[ast.Dict, ast.Call]) -> dict[str, str]:
@@ -46,21 +26,4 @@ def parse_mcp_params(node: Union[ast.Dict, ast.Call]) -> dict[str, str]:
     Returns:
         dict[str, str]: Parsed MCP server parameters
     """
-    params: dict[str, str] = {}
-    if isinstance(node, ast.Dict):
-        for key, value in zip(node.keys, node.values):
-            if (
-                isinstance(key, ast.Constant)
-                and isinstance(value, ast.Constant)
-                and isinstance(key.value, str)
-                and isinstance(value.value, str)
-            ):
-                params[key.value] = value.value
-    else:
-        parsed_call = parse_call(node)
-        if parsed_call:
-            function_name, args, kwargs = parsed_call
-            if function_name == CREWAI_MCP_STDIO_SERVER_PARAMS_CTOR:
-                for k, v in kwargs.items():
-                    params[str(k)] = str(v)
-    return params
+    pass

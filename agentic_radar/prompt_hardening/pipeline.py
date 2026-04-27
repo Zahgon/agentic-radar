@@ -12,7 +12,4 @@ class PromptHardeningPipeline:
         self._steps: list[PromptHardeningStep] = steps
 
     def run(self, system_prompt: str) -> str:
-        for step in self._steps:
-            system_prompt = step.harden(system_prompt)
-
-        return system_prompt
+        pass
